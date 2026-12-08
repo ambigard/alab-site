@@ -10,6 +10,8 @@ export const metadata: Metadata = {
 const templates = [
   {
     id: "t1",
+    label: "Public Records",
+    quick: "Get school budgets, bylaws, board minutes, or contracts.",
     badge: "Standard — 3 working day response required",
     icon: "📋",
     title: "Public Records Request Letter",
@@ -58,6 +60,8 @@ Parent/Guardian of: [CHILD'S NAME, GRADE, SCHOOL]`,
   },
   {
     id: "t2",
+    label: "Your Child's Records",
+    quick: "Get grades, discipline, IEP, and health records.",
     badge: "Standard — 10 business day response required",
     icon: "🎓",
     title: "Request for Your Child's School Records",
@@ -114,6 +118,8 @@ Student ID (if known): [STUDENT ID]`,
   },
   {
     id: "t3",
+    label: "Surveillance Footage",
+    quick: "Make the school save camera footage and let you see it.",
     badge: "URGENT — Send the same day you learn of an incident",
     icon: "🎥",
     title: "Surveillance Footage Preservation & Viewing Request",
@@ -166,6 +172,8 @@ Student: [CHILD'S FULL NAME], [GRADE], [SCHOOL NAME]`,
   },
   {
     id: "t4",
+    label: "Suspension Appeal",
+    quick: "Challenge a suspension and ask for a hearing.",
     badge: "Time-sensitive — File as soon as possible after suspension",
     icon: "⚖️",
     title: "Suspension Appeal Letter",
@@ -226,6 +234,8 @@ Date of Suspension: [DATE]`,
   },
   {
     id: "t5",
+    label: "IEP Meeting",
+    quick: "Call a meeting when services are missing or needs change.",
     badge: "Use any time — you do not need to wait for the annual review",
     icon: "📘",
     title: "Request for IEP Meeting",
@@ -297,6 +307,8 @@ Current Grade: [GRADE]`,
   },
   {
     id: "t6",
+    label: "School Violation",
+    quick: "Put a rights violation or retaliation in writing.",
     badge: "Send as soon as a violation occurs — document while it is fresh",
     icon: "📝",
     title: "School Violation Documentation Letter",
@@ -359,6 +371,8 @@ Parent/Guardian of: [CHILD'S NAME, GRADE, SCHOOL]`,
   },
   {
     id: "t7",
+    label: "Board Meeting",
+    quick: "Ask to speak at a school board meeting.",
     badge: "Send before the 24-hour notice deadline for the meeting",
     icon: "📅",
     title: "Board Meeting Agenda Request",
@@ -403,6 +417,8 @@ Parent/Guardian of: [CHILD'S NAME, GRADE]`,
   },
   {
     id: "t8",
+    label: "LDOE Complaint",
+    quick: "Escalate to the state when the school won't fix it.",
     badge: "Escalation — Use after the school has failed to respond or resolve",
     icon: "🏛️",
     title: "LDOE Formal Complaint Escalation Letter",
@@ -523,14 +539,19 @@ export default function TemplatesPage() {
           received it.
         </div>
 
-        <nav className="flex flex-wrap gap-2 mb-12 text-sm">
+        <p className="font-semibold mb-3">What do you need help with? Tap a button to jump to that letter.</p>
+        <nav className="grid gap-3 sm:grid-cols-2 mb-12" aria-label="Jump to a template">
           {templates.map((t) => (
             <a
               key={t.id}
               href={`#${t.id}`}
-              className="rounded-full border border-white/20 px-3 py-1 hover:border-[#c9a13b] hover:text-[#c9a13b] transition"
+              className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/5 p-4 hover:border-[#c9a13b] hover:bg-[#c9a13b]/10 transition"
             >
-              {t.title.split(" ").slice(0, 2).join(" ")}
+              <span className="text-2xl leading-none" aria-hidden="true">{t.icon}</span>
+              <span>
+                <span className="block font-semibold text-[#c9a13b]">{t.label}</span>
+                <span className="block text-sm text-[#f4f1ea]/70 leading-snug">{t.quick}</span>
+              </span>
             </a>
           ))}
         </nav>
